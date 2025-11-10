@@ -203,7 +203,7 @@ export function MediScanForm({ onScanSuccess }: MediScanFormProps) {
                         </div>
                       </div>
                     ) : (
-                        <>
+                        <div className='space-y-2'>
                             <FormControl>
                                 <Button
                                     type="button"
@@ -234,7 +234,7 @@ export function MediScanForm({ onScanSuccess }: MediScanFormProps) {
                                 <Video className="mr-2" />
                                 Use Camera
                             </Button>
-                        </>
+                        </div>
                     )}
                   </div>
                   <FormMessage>{form.formState.errors.photo?.message}</FormMessage>
