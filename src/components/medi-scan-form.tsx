@@ -122,7 +122,7 @@ export function MediScanForm({ onScanSuccess }: MediScanFormProps) {
       if (typeof values.photo === 'string') {
         photoDataUri = values.photo;
       } else {
-        photoDataUri = await fileToDataUri(values.photo);
+        photoDataUri = await fileToDataUri(values.photo as File);
       }
       
       const result = await extractMedicineDetailsFromImage({

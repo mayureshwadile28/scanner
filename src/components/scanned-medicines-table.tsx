@@ -1,3 +1,5 @@
+'use client';
+
 import {
   Table,
   TableBody,
@@ -7,7 +9,8 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { PackageSearch } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Download, PackageSearch } from 'lucide-react';
 import type { MedicineDetails } from '@/lib/types';
 
 type ScannedMedicinesTableProps = {
@@ -15,6 +18,20 @@ type ScannedMedicinesTableProps = {
 };
 
 export function ScannedMedicinesTable({ medicines }: ScannedMedicinesTableProps) {
+  const handleExport = () => {
+    if (medicines.length === 0) return;
+
+    const dataStr = JSON.stringify(medicines, null, 2);
+    const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+
+    const exportFileDefaultName = 'medicines.json';
+
+    const linkElement = document.createElement('a');
+    linkElement.setAttribute('href', dataUri);
+    linkElement.setAttribute('download', exportFileDefaultName);
+    linkElement.click();
+  };
+  
   if (medicines.length === 0) {
     return (
       <Card className="flex h-full min-h-[300px] flex-col items-center justify-center p-8 text-center border-2 border-dashed bg-card/50 shadow-none">
@@ -29,9 +46,15 @@ export function ScannedMedicinesTable({ medicines }: ScannedMedicinesTableProps)
 
   return (
     <Card className="shadow-lg">
-        <CardHeader>
-            <CardTitle>Scanned Medicines</CardTitle>
-            <CardDescription>Here is a list of all the medicines you have scanned.</CardDescription>
+        <CardHeader className="flex flex-row items-start justify-between">
+            <div>
+                <CardTitle>Scanned Medicines</CardTitle>
+                <CardDescription>Here is a list of all the medicines you have scanned.</CardDescription>
+            </div>
+            <Button variant="outline" size="sm" onClick={handleExport} disabled={medicines.length === 0}>
+                <Download className="mr-2" />
+                Export JSON
+            </Button>
         </CardHeader>
         <CardContent>
             <div className="rounded-md border">
