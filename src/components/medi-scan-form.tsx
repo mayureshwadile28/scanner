@@ -125,8 +125,10 @@ export function MediScanForm({ onScanSuccess }: MediScanFormProps) {
         photoDataUri = await fileToDataUri(values.photo as File);
       }
       
+      const capitalizedMedicineName = values.medicineName.charAt(0).toUpperCase() + values.medicineName.slice(1);
+      
       const result = await extractMedicineDetailsFromImage({
-        medicineName: values.medicineName,
+        medicineName: capitalizedMedicineName,
         photoDataUri: photoDataUri,
       });
       toast({
