@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import {
   Table,
   TableBody,
@@ -12,19 +13,34 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Button } from '@/components/ui/button';
 import { Download, PackageSearch } from 'lucide-react';
 import type { MedicineDetails } from '@/lib/types';
+import { 
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 
 type ScannedMedicinesTableProps = {
   medicines: MedicineDetails[];
 };
 
 export function ScannedMedicinesTable({ medicines }: ScannedMedicinesTableProps) {
+  const [exportFileName, setExportFileName] = useState('medicines');
+
   const handleExport = () => {
     if (medicines.length === 0) return;
 
     const dataStr = JSON.stringify(medicines, null, 2);
     const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
 
-    const exportFileDefaultName = 'medicines.json';
+    const exportFileDefaultName = `${exportFileName.trim() || 'medicines'}.json`;
 
     const linkElement = document.createElement('a');
     linkElement.setAttribute('href', dataUri);
@@ -51,10 +67,35 @@ export function ScannedMedicinesTable({ medicines }: ScannedMedicinesTableProps)
                 <CardTitle>Scanned Medicines</CardTitle>
                 <CardDescription>Here is a list of all the medicines you have scanned.</CardDescription>
             </div>
-            <Button variant="outline" size="sm" onClick={handleExport} disabled={medicines.length === 0}>
-                <Download className="mr-2" />
-                Export JSON
-            </Button>
+            <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <Button variant="outline" size="sm" disabled={medicines.length === 0}>
+                    <Download className="mr-2" />
+                    Export JSON
+                </Button>
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>Export to JSON</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    Enter a name for your export file. It will be saved with a .json extension.
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <div className="grid gap-2">
+                    <Label htmlFor="filename" className="text-left">File name</Label>
+                    <Input
+                        id="filename"
+                        value={exportFileName}
+                        onChange={(e) => setExportFileName(e.target.value)}
+                        placeholder="e.g., my-medicines"
+                    />
+                </div>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                  <AlertDialogAction onClick={handleExport}>Export</AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
         </CardHeader>
         <CardContent>
             <div className="rounded-md border">
